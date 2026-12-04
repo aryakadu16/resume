@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arya Kadu – Front-End Developer CV</title>
+<meta name="description" content="Digital CV of Arya Kadu, aspiring front-end developer and Computer Science student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cocoa: #392A24;
+  --coffee: #75513F;
+  --caramel: #C49A72;
+  --cream: #F6EDE0;
+  --text: #302722;
+  --muted: #786B60;
+  --border: #E4D5C4;
+  --white: #FFFCF8;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: clamp(16px, 4vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+a { color: var(--coffee); text-underline-offset: 3px; }
+a:hover { color: var(--cocoa); }
+:focus-visible { outline: 3px solid var(--coffee); outline-offset: 3px; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+p { margin: 0 0 0.6em; max-width: 68ch; }
+h1, h2, h3 { margin: 0; font-weight: 500; }
+
+.container { width: min(100% - 2 * var(--gutter), 1180px); margin-inline: auto; }
+.skip { position: absolute; left: -999px; background: var(--white); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Header */
+.hero { background: var(--cocoa); color: var(--cream); border-bottom: 4px solid var(--caramel); padding-block: clamp(40px, 7vw, 88px); }
+.hero-inner { display: grid; grid-template-columns: 1fr; gap: 32px; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.5rem, 1.5rem + 5vw, 4.75rem); line-height: 1.05; letter-spacing: -0.01em; }
+.role { font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); margin: 0.4em 0 1em; color: var(--caramel); }
+.intro { color: var(--cream); max-width: 52ch; margin: 0; }
+/* Buttons sit left, directly under the intro: full-width Download, then three equal social buttons */
+.hero-actions { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; }
+.btn {
+  font: 600 1rem var(--sans); min-height: 48px; padding: 0 28px; cursor: pointer;
+  width: 100%; background: var(--caramel); color: var(--cocoa); border: 2px solid var(--caramel); border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: transparent; color: var(--cream); }
+.hero :focus-visible { outline-color: var(--caramel); }
+.social { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.hero .social a {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px;
+  color: var(--cream); text-decoration: none; font-weight: 500; text-align: center;
+  background: transparent; border: 1px solid var(--caramel); border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+.hero .social a:hover { background: var(--caramel); color: var(--cocoa); }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: minmax(250px, 3fr) 8fr; gap: clamp(32px, 5vw, 72px); padding-block: clamp(36px, 6vw, 72px); }
+.sidebar section, .content section { margin-bottom: clamp(32px, 5vw, 52px); }
+.content section:last-child, .sidebar section:last-child { margin-bottom: 0; }
+h2 {
+  font-family: var(--serif); font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); color: var(--cocoa);
+  padding-bottom: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border); position: relative;
+}
+h2::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 48px; height: 3px; background: var(--caramel); }
+.sidebar h3 { font: 600 0.9rem var(--sans); color: var(--coffee); margin: 18px 0 8px; }
+.sidebar { border-right: 1px solid var(--border); padding-right: clamp(20px, 3vw, 40px); }
+
+.contact li { padding: 4px 0; }
+.contact a { color: var(--text); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { background: var(--white); border: 1px solid var(--border); border-radius: 3px; padding: 3px 10px; font-size: 0.9rem; }
+.edu li { margin-bottom: 20px; }
+.edu strong { display: block; font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--cocoa); line-height: 1.3; }
+.edu span { display: block; font-size: 0.92rem; }
+.edu span:last-child { color: var(--coffee); }
+
+/* Content entries */
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+.content h3 { font-family: var(--serif); font-size: clamp(1.1rem, 1.05rem + 0.4vw, 1.3rem); font-weight: 600; color: var(--cocoa); line-height: 1.3; }
+time { font-size: 0.9rem; color: var(--coffee); font-weight: 500; white-space: nowrap; }
+.org { color: var(--coffee); font-weight: 500; margin-bottom: 0.4em; }
+.stack { font-size: 0.9rem; color: var(--text); opacity: 1; font-style: italic; }
+
+.timeline { border-left: 2px solid var(--border); margin-left: 5px; }
+.timeline li { position: relative; padding: 0 0 28px clamp(18px, 3vw, 28px); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--caramel); border: 2px solid var(--cream); }
+
+.projects li, .list li { padding: 20px 0; border-top: 1px solid var(--border); }
+.projects li:first-child, .list li:first-child { border-top: 0; padding-top: 0; }
+.projects li:last-child, .list li:last-child { padding-bottom: 0; }
+.projects a { font-weight: 600; }
+
+.foot { padding-block: 24px 40px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--coffee); }
+.foot p { margin: 0; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; align-items: start; }
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 36px; order: 2; }
+  .content { order: 1; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .sidebar section:nth-child(2) { grid-row: span 2; }
+}
+/* Mobile */
+@media (max-width: 600px) {
+  .container { width: calc(100% - 32px); }
+  .social { gap: 8px; }
+  .hero .social a { font-size: 0.92rem; padding: 0 4px; }
+  time { white-space: normal; }
+}
+@media (max-width: 340px) { .tags li { font-size: 0.85rem; } .hero .social a { font-size: 0.82rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Print / Save as PDF */
+@media print {
+  @page { margin: 12mm; }
+  body { font-size: 10pt; background: #fff; }
+  .hero { background: #fff; color: var(--text); border-bottom: 2px solid var(--cocoa); padding-block: 0 12px; }
+  .hero .intro, .hero .social a { color: var(--text); }
+  .hero .social a { border-color: var(--border); }
+  .role { color: var(--coffee); }
+  .btn, .skip, .foot { display: none; }
+  .layout { grid-template-columns: 30% 1fr; gap: 24px; padding-block: 16px; }
+  .sidebar { order: 0; border-right: 1px solid var(--border); border-bottom: 0; display: block; }
+  li, .row { break-inside: avoid; }
+  a { color: var(--text); text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <div>
+      <h1>Arya Kadu</h1>
+      <p class="role">Aspiring Front-End Developer</p>
+      <p class="intro">Computer Science &amp; Engineering student who combines code and creative media to build engaging web products, and uses AI tools to improve workflows.</p>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn" id="download">Download CV</button>
+      <ul class="social" aria-label="Profile links">
+        <li><a href="https://www.linkedin.com/in/arya-kadu1506" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/aryakadu16" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://aryakadu16.github.io/creative.space/" target="_blank" rel="noopener">Portfolio</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+  <aside class="sidebar">
+    <section>
+      <h2>Contact</h2>
+      <ul class="plain contact">
+        <li>Lonavala, Maharashtra, India</li>
+        <li><a href="tel:+917709704908">+91 7709704908</a></li>
+        <li><a href="mailto:kaduarya777@gmail.com">kaduarya777@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technical skills</h2>
+      <h3>Web development</h3>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>React</li><li>Bootstrap</li></ul>
+      <h3>Programming</h3>
+      <ul class="tags"><li>Python</li><li>JavaScript</li></ul>
+      <h3>Database &amp; tools</h3>
+      <ul class="tags"><li>DBMS</li><li>VS Code</li><li>Git/GitHub</li></ul>
+      <h3>AI &amp; creative tools</h3>
+      <ul class="tags"><li>Prompt Engineering</li><li>Generative AI (ChatGPT, Gemini, Claude)</li><li>Canva</li><li>Image &amp; Video Editing</li></ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ul class="plain edu">
+        <li>
+          <strong>B.E., Computer Science &amp; Engineering</strong>
+          <span>Sinhgad Institute of Technology</span>
+          <span>2025 – 2029 · CGPA 8.73/10</span>
+        </li>
+        <li>
+          <strong>Senior Secondary (XII), Science (CBSE)</strong>
+          <span>Sinhgad Public School, Pune</span>
+          <span>2025 · 74.20%</span>
+        </li>
+        <li>
+          <strong>Secondary (X), Maharashtra State Board</strong>
+          <span>Auxilium Convent High School, Lonavala</span>
+          <span>2023 · 86.60%</span>
+        </li>
+      </ul>
+    </section>
+  </aside>
+
+  <main id="main" class="content">
+    <section>
+      <h2>Professional profile</h2>
+      <p>Aspiring Front-End Developer with a solid foundation in modern web technologies, eager to combine code and creative media to build engaging, high-converting digital campaigns and web products. Experienced in cross-functional collaboration, project building, and using AI tools to optimise workflows and improve digital marketing results.</p>
+    </section>
+
+    <section>
+      <h2>Experience &amp; volunteering</h2>
+      <ol class="timeline">
+        <li>
+          <div class="row"><h3>AI Web Development Intern</h3><time>Nov 2026 – Present</time></div>
+          <p class="org">Inamigos Foundation · Virtual</p>
+          <p>Gaining hands-on exposure to building web solutions that integrate Artificial Intelligence, and strengthening frontend skills through practical development, debugging and modern web technologies.</p>
+        </li>
+        <li>
+          <div class="row"><h3>AI Prompt Engineering Intern</h3><time>Sep 2026 – Oct 2026</time></div>
+          <p class="org">InAmigos Foundation (IAF) · Virtual</p>
+          <p>Developed practical skills in prompt design, prompt optimisation and Generative AI, applying them to real-world tasks to improve operational workflows.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Frontend Developer Intern</h3><time>Dec 2026 – Present</time></div>
+          <p class="org">Spirex Foundation · Virtual</p>
+          <p>Gained hands-on experience in frontend development using HTML, CSS, and JavaScript. Worked on responsive web interfaces, UI implementation, and practical development tasks.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Campus Ambassador, TechFest</h3><time>2026 – Present</time></div>
+          <p class="org">IIT Bombay</p>
+          <p>Contribute to campus-level promotions and student outreach for one of Asia's largest science and technology festivals.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Campus Ambassador, Internshala</h3><time>2026 – Present</time></div>
+          <p class="org">Internshala</p>
+          <p>Promoting internship and learning opportunities, spreading awareness among students, and encouraging peers to explore career-building opportunities through Internshala.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Instagram Content Creator &amp; Strategist</h3><time>Jun 2026 – Present</time></div>
+          <p class="org">@seen.btw.pages</p>
+          <p>Built and manage a travel and lifestyle page with short-form video and captions. Analyse reach, watch time and shares to refine strategy and grow the audience organically.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Volunteer Organizer, Morphosis Hackathon</h3><time>2026</time></div>
+          <p class="org">Sinhgad Institute of Technology</p>
+          <p>Helped plan and run a college-wide hackathon, managing event flow, hospitality and participant support.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Volunteer, Genesis ACM</h3><time>2026</time></div>
+          <p>Supported event coordination and smooth execution of college events, building teamwork and communication skills.</p>
+        </li>
+        <li>
+          <div class="row"><h3>Student Promoter, ChatGPT Promotional Campaign</h3><time>2026</time></div>
+          <p>Raised awareness of AI tools and encouraged students to explore artificial intelligence through engagement and promotional activities.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Selected projects</h2>
+      <ul class="projects plain">
+        <li>
+          <div class="row"><h3>AVENOR</h3><time>Nov 2026 – Present</time></div>
+          <p class="org">Intelligent Communication. Effortless Control.</p>
+          <p>AI-powered email management platform that simplifies inbox management and boosts productivity. A centralised dashboard lets users organise and categorise emails, spot priorities, track follow-ups, manage drafts, and highlight action items, deadlines and responsibilities.</p>
+          <p class="stack">HTML5, CSS, Node.js, Express.js, REST APIs, Supabase, DBMS, authentication &amp; authorization, Git, GitHub, responsive design, UI/UX</p>
+          <a href="https://avenor.embarko.app/" target="_blank" rel="noopener">View live<span class="sr"> – AVENOR</span></a>
+        </li>
+        <li>
+          <div class="row"><h3>AryaVerse</h3><time>Oct 2026 – Nov 2026</time></div>
+          <p class="org">Interactive personal portfolio</p>
+          <p>Designed and built an interactive portfolio showcasing my journey as a developer and creative thinker, with a focus on personal branding, frontend development and UI/UX design.</p>
+          <p class="stack">HTML5, CSS, JavaScript, responsive design</p>
+          <a href="https://aryakadu16.github.io/creative.space/" target="_blank" rel="noopener">View live<span class="sr"> – AryaVerse</span></a>
+        </li>
+        <li>
+          <div class="row"><h3>The Book Nook</h3><time>May 2026 – Present</time></div>
+          <p class="org">Personal reading tracker</p>
+          <p>Web-based platform to track books, reading sessions, quotes and statistics, with an interactive dashboard, calendar tracking, AI-powered tools and data persistence.</p>
+          <p class="stack">HTML, CSS, JavaScript, Firebase</p>
+          <a href="https://aryakadu16.github.io/thebook.nook/" target="_blank" rel="noopener">View live<span class="sr"> – The Book Nook</span></a>
+        </li>
+        <li>
+          <div class="row"><h3>Arya Construction Business Website</h3><time>Jul 2026 – Present</time></div>
+          <p>Responsive business website with smooth scrolling and an animated 3D hero section, an interactive service catalogue, and a client enquiry form with client-side validation.</p>
+          <p class="stack">HTML, CSS, JavaScript</p>
+          <a href="https://aryakadu16.github.io/aryaconstruction/" target="_blank" rel="noopener">View live<span class="sr"> – Arya Construction</span></a>
+        </li>
+        <li>
+          <div class="row"><h3>Cloud &amp; Crumbs Café</h3><time>Jun 2026 – Present</time></div>
+          <p>Fully responsive fictional café website with a dark theme and smooth animations, an interactive digital menu, a customer review gallery and a working contact form.</p>
+          <p class="stack">HTML, CSS, JavaScript</p>
+          <a href="https://aryakadu16.github.io/website/" target="_blank" rel="noopener">View live<span class="sr"> – Cloud &amp; Crumbs Café</span></a>
+        </li>
+        <li>
+          <div class="row"><h3>Lunera</h3><time>Jul 2026 – Present</time></div>
+          <p>Fictional luxury fashion brand website built around modern minimalism, showcasing clothing and accessories with refined styling and responsive layouts.</p>
+          <p class="stack">HTML, CSS, JavaScript, Responsive Design</p>
+          <a href="https://aryakadu16.github.io/lunera.com/" target="_blank" rel="noopener">View live<span class="sr"> – Lunera</span></a>
+        </li>
+        <li>
+          <div class="row"><h3>Personal Portfolio Websites</h3><time>Jun 2025 – Oct 2026</time></div>
+          <p>Several portfolio iterations (including the Beginner Portfolio, Jun 2025 – Present) showcasing technical skills, academics and live projects, with a genre-categorised book recommendation system and responsive navigation.</p>
+          <p class="stack">HTML, CSS, JavaScript</p>
+          <a href="https://aryakadu16.github.io/portfolio/" target="_blank" rel="noopener">Live demo<span class="sr"> – Personal Portfolio Websites</span></a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Certifications &amp; workshops</h2>
+      <ul class="plain list">
+        <li><div class="row"><h3>Game On: Imagine The Impossible</h3><time>Nov 2026</time></div>
+          <p class="org">Google Student Ambassador Program 2026 · Certificate of Participation</p>
+          <p>Took part in a product trial: created an original game concept with Gemini and brought its visual world to life with Nano Banana.</p></li>
+        <li><div class="row"><h3>Full Stack Web Development With AI</h3><time>Sep 2026 – Nov 2026</time></div>
+          <p class="org">Internshala Trainings · Scored 61%</p>
+          <p>Eight-week programme covering HTML, CSS, Bootstrap, JavaScript, PHP, React and AI-powered web development tools.</p></li>
+        <li><div class="row"><h3>GENESIS: Generative AI Workshop</h3><time>17–18 Oct 2026</time></div>
+          <p class="org">Association of Computer Engineering Students, Lonavala</p>
+          <p>Participated in and volunteered for a two-day workshop on emerging Gen-AI technologies and applications.</p></li>
+        <li><div class="row"><h3>Code Launch 2</h3><time>Oct 2025</time></div>
+          <p class="org">ACM Sinhgad Institute of Technology</p>
+          <p>Completed a training programme in fundamental web development (HTML, CSS, JavaScript).</p></li>
+        <li><div class="row"><h3>Viksit Bharat Young Leaders Dialogue (VBYLD) 2027</h3><time>Sep 2026</time></div>
+          <p class="org">Ministry of Youth Affairs &amp; Sports</p>
+          <p>Successfully participated in the online dialogue quiz.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Achievements</h2>
+      <ul class="plain list">
+        <li><div class="row"><h3>Devengers ChatGPT Quiz: Rank 11</h3><time>Nov 2026</time></div>
+          <p>Ranked 11th among 3,500+ participants, demonstrating strong knowledge of ChatGPT and AI concepts.</p></li>
+        <li><div class="row"><h3>1st Runner-Up, Code Launch 2</h3></div>
+          <p>Secured 2nd rank in the Code Launch 2 competition.
+          <p><a href="https://chimerical-mousse-e34e78.netlify.app/" target="_blank" rel="noopener">View project live</a></p></p></li>
+        <li><div class="row"><h3>Hackathon participant</h3></div>
+          <p>Competed in multiple hackathons, showing problem-solving ability and teamwork.</p></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer class="container foot">
+  <p>Arya Kadu · <a href="mailto:kaduarya777@gmail.com">kaduarya777@gmail.com</a></p>
+</footer>
+
+<script>
+
+document.getElementById('download').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
